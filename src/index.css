@@ -512,9 +512,9 @@ svg {
   height: 100%;
   max-width: none; /* override the global img { max-width: 100% } cap */
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center;
   display: block;
-  transform: scale(1.15);
+  transform: scale(1.17);
   transform-origin: center;
 }
 
