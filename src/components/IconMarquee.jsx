@@ -108,7 +108,7 @@ const tools = [
 ];
 
 /* One full copy of the tools strip scrolls past in this many ms. */
-const AUTOPLAY_MS = 15000;
+const AUTOPLAY_MS = 22000;
 
 export default function IconMarquee() {
   const [active, setActive] = useState(null); // currently selected tool

@@ -499,9 +499,8 @@ svg {
 
 .hero-photo {
   flex: 0 0 auto;
-  margin-right: 100px; /* pull the portrait 100px toward the center */
-  width: 600px;
-  height: 600px;
+  width: 300px;
+  height: 300px;
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -647,7 +646,7 @@ svg {
 .icon-marquee {
   overflow: hidden;
   margin-top: 180px; /* space between the hero texts and the marquee */
-  padding: 0 0 10px;
+  padding: 18px 0 10px;
   border-top: 1px solid var(--border);
   cursor: grab;
   touch-action: pan-y; /* horizontal drags are handled by JS, verticals scroll the page */
