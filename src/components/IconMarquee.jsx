@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { FaAws } from "react-icons/fa";
-import { SiCisco, SiGit, SiUbuntu, SiVirtualbox } from "react-icons/si";
+import {
+  SiCisco,
+  SiCss,
+  SiGit,
+  SiHtml5,
+  SiJavascript,
+  SiNodedotjs,
+  SiSqlite,
+  SiUbuntu,
+  SiVirtualbox,
+} from "react-icons/si";
 
 /**
  * Custom inline SVG for GNS3 (no library icon exists).
@@ -69,6 +79,31 @@ const tools = [
     label: "Git",
     desc: "Version control for tracking code changes and collaborating on projects.",
     icon: <SiGit />,
+  },
+  {
+    label: "HTML",
+    desc: "Markup language that defines the structure and content of web pages.",
+    icon: <SiHtml5 />,
+  },
+  {
+    label: "CSS",
+    desc: "Stylesheet language that controls the layout and appearance of web pages.",
+    icon: <SiCss />,
+  },
+  {
+    label: "JavaScript",
+    desc: "Programming language that adds interactivity and logic to web pages.",
+    icon: <SiJavascript />,
+  },
+  {
+    label: "Node.js",
+    desc: "JavaScript runtime used to build server-side tools and applications.",
+    icon: <SiNodedotjs />,
+  },
+  {
+    label: "SQLite",
+    desc: "Lightweight embedded database for storing data without a separate server.",
+    icon: <SiSqlite />,
   },
 ];
 
