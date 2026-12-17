@@ -5,8 +5,17 @@
  */
 const categories = [
   {
-    title: "Programming & Web",
-    skills: ["C", "Python", "HTML", "CSS", "MySQL"],
+    title: "Software Development",
+    skills: [
+      "JavaScript",
+      "Python",
+      "HTML",
+      "CSS",
+      "MySQL",
+      "MongoDB",
+      "ClaudeCode",
+      "OpenCode Go",
+    ],
   },
   {
     title: "Cloud & Infrastructure",
@@ -20,14 +29,21 @@ const categories = [
       "GitHub",
       "Cisco Packet Tracer",
       "GNS3",
+      "Tmux",
     ],
   },
 ];
 
 export default function Skills() {
   return (
-    <div className="page">
-      <h1 className="page-heading">Skills</h1>
+    <section
+      id="skills"
+      className="page page-section"
+      aria-labelledby="skills-heading"
+    >
+      <h2 id="skills-heading" className="page-heading">
+        Skills
+      </h2>
       <p className="page-subtitle">ls ~/skills</p>
 
       {categories.map((cat) => (
@@ -42,6 +58,6 @@ export default function Skills() {
           </div>
         </div>
       ))}
-    </div>
+    </section>
   );
 }

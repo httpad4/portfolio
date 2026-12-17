@@ -88,8 +88,14 @@ export default function Contact() {
   };
 
   return (
-    <div className="page">
-      <h1 className="page-heading">Contact</h1>
+    <section
+      id="contact"
+      className="page page-section"
+      aria-labelledby="contact-heading"
+    >
+      <h2 id="contact-heading" className="page-heading">
+        Contact
+      </h2>
       <p className="page-subtitle">ping me_</p>
 
       {/* Message form */}
@@ -168,6 +174,6 @@ export default function Contact() {
 
         
       </div>
-    </div>
+    </section>
   );
 }

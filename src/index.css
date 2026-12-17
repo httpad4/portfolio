@@ -43,6 +43,10 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
 body {
   background: var(--bg);
   color: var(--text-primary);
@@ -122,6 +126,12 @@ svg {
 
 .page {
   animation: fade-in 0.35s ease;
+}
+
+.page-section {
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
 }
 
 .page-heading {
@@ -447,6 +457,9 @@ svg {
   .mobile-menu.open li:nth-child(5) {
     transition-delay: 0.2s;
   }
+  .mobile-menu.open li:nth-child(6) {
+    transition-delay: 0.24s;
+  }
 }
 
 .mobile-link {
@@ -626,6 +639,13 @@ svg {
   margin-bottom: 22px;
 }
 
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
 .hero-cta {
   display: inline-block;
   border: 1px solid var(--border-strong);
@@ -638,6 +658,54 @@ svg {
 .hero-cta:hover {
   border-color: var(--accent-hover);
   background: var(--bg-hover);
+}
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.hero-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hero-social:hover {
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  background: var(--bg-hover);
+}
+
+.hero-social:focus-visible {
+  outline: 1px dashed var(--accent-hover);
+  outline-offset: 3px;
+}
+
+.hero-social.is-disabled {
+  color: var(--text-secondary);
+  cursor: default;
+  opacity: 1;
+}
+
+.hero-social.is-disabled:hover {
+  color: var(--text-secondary);
+  border-color: var(--border-strong);
+  background: transparent;
 }
 
 /* ============================================================
@@ -832,6 +900,10 @@ svg {
 
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   /* autoplay is disabled in JS (IconMarquee), drag & click still work */
 
   .page {
@@ -963,6 +1035,88 @@ svg {
 }
 
 /* ============================================================
+   CERTIFICATIONS
+   ============================================================ */
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cert-card {
+  height: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.cert-card:hover {
+  border-color: var(--border-strong);
+}
+
+.cert-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 36px;
+  color: var(--text-secondary);
+}
+
+.cert-logo svg {
+  height: 30px;
+  width: auto;
+  max-width: 140px;
+}
+
+.cert-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.cert-issuer {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.cert-link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.82rem;
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+a.cert-link:hover {
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent-hover);
+}
+
+.cert-link:focus-visible {
+  outline: 1px dashed var(--accent-hover);
+  outline-offset: 3px;
+}
+
+.cert-link--pending {
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  cursor: not-allowed;
+}
+
+/* ============================================================
    CONTACT
    ============================================================ */
 
@@ -1090,6 +1244,15 @@ svg {
     font-size: 1.35rem;
   }
 
+  .page-section {
+    margin-top: 32px;
+    padding-top: 32px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
   .contact-row {
     flex-direction: column;
     align-items: flex-start;
@@ -1136,6 +1299,14 @@ svg {
   .hero-cta {
     padding: 8px 16px;
     font-size: 0.82rem;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-socials {
+    gap: 8px;
   }
 
   .experience-role {

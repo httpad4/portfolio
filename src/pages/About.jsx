@@ -11,8 +11,14 @@ const paragraphs = [
 
 export default function About() {
   return (
-    <div className="page">
-      <h1 className="page-heading">About</h1>
+    <section
+      id="about"
+      className="page page-section"
+      aria-labelledby="about-heading"
+    >
+      <h2 id="about-heading" className="page-heading">
+        About
+      </h2>
       <p className="page-subtitle">who is arjay?</p>
 
       <div className="section-block">
@@ -27,8 +33,13 @@ export default function About() {
         <p className="section-title">Interests</p>
         <div className="tag-row">
           {/* EDIT this list to change your interests */}
-          {["Programming", "Cloud Infrastructure", "Networking", "Linux", "Generative AI"].map(
-            (t) => (
+          {[
+            "Software Development",
+            "Cloud Computing",
+            "Computer Networks",
+            "Linux",
+            "Agentic Engineering",
+          ].map((t) => (
               <span className="tag" key={t}>
                 {t}
               </span>
@@ -36,6 +47,6 @@ export default function About() {
           )}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

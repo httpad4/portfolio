@@ -1,68 +1,31 @@
-import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Skills from "./pages/Skills";
 import Projects from "./pages/Projects";
+import Certifications from "./pages/Certifications";
 import Contact from "./pages/Contact";
-
-/** GitHub profile — edit if needed. */
-const GITHUB = "https://github.com/httpad4";
-
-/** LinkedIn profile — edit if needed. */
-const LINKEDIN = "https://www.linkedin.com/in/arjay-de-los-angeles-2ba1793b7";
+import { GITHUB_URL, LINKEDIN_URL } from "./data/socials";
 
 /** Tools used to build this site (shown in the footer). */
 const STACK = ["HTML", "CSS", "JavaScript", "React", "Vite"];
 
 /**
- * ScrollToTop — resets the viewport to the top on every route change.
- * Without this, navigating between pages keeps the previous scroll
- * position, so on mobile the new page looks "stuck" mid-screen.
- */
-function ScrollToTop() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    const html = document.documentElement;
-    const previous = html.style.scrollBehavior;
-    html.style.scrollBehavior = "auto"; // force an instant jump
-    window.scrollTo(0, 0);
-    html.style.scrollBehavior = previous;
-  }, [pathname]);
-
-  return null;
-}
-
-/**
- * App — layout shell + all routes.
- * (Router is configured in main.jsx with HashRouter so the site
- *  works on GitHub Pages without server rewrites.)
+ * App — single-page layout shell.
+ * All sections scroll vertically on one page; the navbar anchors jump to them.
  */
 export default function App() {
-  /** Smooth-scroll back to the top of the page. */
-  const backToTop = (e) => {
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <div className="app">
-      <ScrollToTop />
       <Navbar />
 
       <main className="main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/contact" element={<Contact />} />
-
-          {/* Anything else → home */}
-          <Route path="*" element={<Home />} />
-        </Routes>
+        <Home />
+        <About />
+        <Skills />
+        <Projects />
+        <Certifications />
+        <Contact />
       </main>
 
       <footer className="app-footer">
@@ -75,7 +38,7 @@ export default function App() {
         <div className="footer-links">
           <a
             className="footer-link"
-            href={GITHUB}
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -84,14 +47,14 @@ export default function App() {
           <span className="footer-pipe">|</span>
           <a
             className="footer-link"
-            href={LINKEDIN}
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
             LinkedIn
           </a>
           <span className="footer-pipe">|</span>
-          <a className="footer-link" href="#top" onClick={backToTop}>
+          <a className="footer-link" href="#hero">
             Back to top
           </a>
         </div>

@@ -27,12 +27,6 @@ const projects = [
     tags: ["EC2", "Nginx", "SSH", "GitHub"],
   },
   {
-    title: "CloudExplorer – Cloud Computing Learning Platform",
-    description:
-      "A responsive multi-page educational web app demonstrating cloud concepts and service models, with interactive HTML Canvas network and elastic scaling simulations plus a built-in quiz system.",
-    tags: ["HTML", "JavaScript", "CSS"],
-  },
-  {
     title: "network-lab-sim",
     description:
       "A simulated multi-subnet network topology in GNS3 and Cisco Packet Tracer for practicing routing, switching, and subnetting.",
@@ -42,8 +36,14 @@ const projects = [
 
 export default function Projects() {
   return (
-    <div className="page">
-      <h1 className="page-heading">Projects</h1>
+    <section
+      id="projects"
+      className="page page-section"
+      aria-labelledby="projects-heading"
+    >
+      <h2 id="projects-heading" className="page-heading">
+        Projects
+      </h2>
       <p className="page-subtitle">ls ~/projects</p>
 
       <div className="project-grid">
@@ -76,6 +76,6 @@ export default function Projects() {
           </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

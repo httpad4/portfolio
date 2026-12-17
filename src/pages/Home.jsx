@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import IconMarquee from "../components/IconMarquee";
+import { GITHUB_URL, LINKEDIN_URL, X_URL } from "../data/socials";
 
 /**
- * Home — hero + tool icons marquee.
+ * Home — hero + social links + tool icons marquee.
  *
  * EDIT the constants below to change your name/title/tagline
  * and the experience shown when "> whoami" is clicked.
@@ -12,7 +13,13 @@ const NAME_LINE_1 = "ARJAY S."; // first line of the name (desktop: both lines j
 const NAME_LINE_2 = "DE LOS ANGELES"; // second line on mobile
 const TITLE = "Bachelor of Science in Computer Engineering";
 const TAGLINE =
-  "Aspiring Computer Engineer focused on programming, cloud infrastructure, and networking.";
+  "Aspiring Computer Engineer focused on Software Development, Cloud Computing, Computer Networks, and Agentic AI Engineering.";
+
+const SOCIALS = [
+  { label: "GitHub", href: GITHUB_URL, Icon: FaGithub },
+  { label: "LinkedIn", href: LINKEDIN_URL, Icon: FaLinkedinIn },
+  { label: "X", href: X_URL, Icon: FaXTwitter },
+];
 
 /* Shown when "> whoami" is clicked — edit this to change your
    internship / work experience. */
@@ -40,9 +47,9 @@ export default function Home() {
   const [showExperience, setShowExperience] = useState(false);
 
   return (
-    <div className="page home-page">
+    <section id="hero" className="page home-page" aria-label="Introduction">
       {/* Hero */}
-      <section className="hero">
+      <div className="hero">
         <div className="hero-main">
           <button
             type="button"
@@ -73,15 +80,45 @@ export default function Home() {
           ) : (
             <div id="hero-content" className="hero-content">
               <h1 className="hero-name">
-              {NAME_LINE_1}
-              <br className="hero-name-break" />
-              {NAME_LINE_2}
-            </h1>
+                {NAME_LINE_1}
+                <br className="hero-name-break" />
+                {NAME_LINE_2}
+              </h1>
               <h2 className="hero-title">{TITLE}</h2>
               <p className="hero-tagline">{TAGLINE}</p>
-              <Link className="hero-cta" to="/contact">
-                get in touch_
-              </Link>
+              <div className="hero-actions">
+                <a className="hero-cta" href="#contact">
+                  get in touch_
+                </a>
+                <div className="hero-socials" role="group" aria-label="Social links">
+                  {SOCIALS.map(({ label, href, Icon }) =>
+                    href ? (
+                      <a
+                        key={label}
+                        className="hero-social"
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={label}
+                      >
+                        <Icon aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <button
+                        key={label}
+                        type="button"
+                        className="hero-social is-disabled"
+                        disabled
+                        aria-disabled="true"
+                        aria-label={`${label} (link coming soon)`}
+                        title={`${label} profile link coming soon`}
+                      >
+                        <Icon aria-hidden="true" />
+                      </button>
+                    ),
+                  )}
+                </div>
+              </div>
             </div>
           )}
         </div>
@@ -94,10 +131,10 @@ export default function Home() {
             alt="Arjay S. De Los Angeles"
           />
         </div>
-      </section>
+      </div>
 
-      {/* Tool icons marquee pinned to the bottom of the homepage */}
+      {/* Tool icons marquee pinned to the bottom of the hero */}
       <IconMarquee />
-    </div>
+    </section>
   );
 }

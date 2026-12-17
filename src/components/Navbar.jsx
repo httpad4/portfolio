@@ -1,26 +1,30 @@
 import { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
 
 /**
- * Navbar — top navigation bar.
- * Desktop: row of links. Mobile: hamburger that opens a drawer
- * which slides in from the right.
+ * Navbar — persistent top navigation bar.
+ * Desktop: row of anchor links. Mobile: hamburger drawer that slides in
+ * from the right. The active link follows the section in view.
  *
  * EDIT the `links` array below to add/remove navigation items.
  */
 const links = [
-  { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
-  { label: "Skills", to: "/skills" },
-  { label: "Projects", to: "/projects" },
-  { label: "Contact", to: "/contact" },
+  { label: "Home", href: "#hero" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("hero");
 
-  // Close the mobile menu after clicking a link
   const closeMenu = () => setOpen(false);
+  const selectLink = (href) => {
+    setActive(href.slice(1));
+    closeMenu();
+  };
 
   // While the drawer is open: lock page scroll and close on Escape
   useEffect(() => {
@@ -40,28 +44,52 @@ export default function Navbar() {
     };
   }, [open]);
 
+  // Highlight the navigation item for the section currently in view.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const sections = links
+      .map((link) => document.querySelector(link.href))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-80px 0px -55% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const isActive = (href) => active === href.slice(1);
+
   return (
     <header className="navbar">
-      <nav className="navbar-shell">
+      <nav className="navbar-shell" aria-label="Primary">
         {/* Brand / logo — edit your name or handle */}
-        <NavLink to="/" className="navbar-brand" onClick={closeMenu}>
+        <a href="#hero" className="navbar-brand" onClick={closeMenu}>
           <span className="navbar-brand-caret">&gt;</span>
           ada.net
-        </NavLink>
+        </a>
 
         {/* Desktop links */}
         <ul className="navbar-links">
           {links.map((link) => (
-            <li key={link.to}>
-              <NavLink
-                to={link.to}
-                end={link.to === "/"}
-                className={({ isActive }) =>
-                  `navbar-link${isActive ? " active" : ""}`
-                }
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className={`navbar-link${isActive(link.href) ? " active" : ""}`}
+                aria-current={isActive(link.href) ? "location" : undefined}
+                onClick={() => selectLink(link.href)}
               >
                 {link.label}
-              </NavLink>
+              </a>
             </li>
           ))}
         </ul>
@@ -106,18 +134,16 @@ export default function Navbar() {
         </div>
         <ul>
           {links.map((link) => (
-            <li key={link.to}>
-              <NavLink
-                to={link.to}
-                end={link.to === "/"}
-                className={({ isActive }) =>
-                  `mobile-link${isActive ? " active" : ""}`
-                }
-                onClick={closeMenu}
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className={`mobile-link${isActive(link.href) ? " active" : ""}`}
+                aria-current={isActive(link.href) ? "location" : undefined}
+                onClick={() => selectLink(link.href)}
               >
                 <span className="mobile-link-prefix">./</span>
                 {link.label}
-              </NavLink>
+              </a>
             </li>
           ))}
         </ul>
