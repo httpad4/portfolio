@@ -4,6 +4,11 @@ import { defineConfig } from "vite";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  test: {
+    environment: "jsdom",
+    setupFiles: "./src/test/setup.js",
+    globals: true,
+  },
   // Relative base so the build works on GitHub Pages (user/project subpath)
   // and on Vercel alike.
   base: "./",
