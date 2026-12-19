@@ -39,12 +39,12 @@ names, navigation, and numbers. No UI framework or heavy runtime dependency.
 - **Content sections** — About, Experience, Skills, Projects, Certifications,
   and Contact, each with a plain heading and no index eyebrow. Every section
   heading uses `--section-heading-size: calc(var(--desc-size) + 3px)` so it
-  stays exactly 3px above its description. Experience lists only concise
-  role/year headers in a single top row (`flex`, baseline, space-between), with
-  the year kept on one line at narrow widths. Experience, Projects, and
-  Certifications add `40px` bottom padding and margin so the next divider never
-  crowds a section's footer or heading. IntersectionObserver highlights the
-  sidebar link in view.
+  stays exactly 3px above its description where present; Experience renders
+  only the heading (no subtitle) and concise role/year headers in a single top
+  row (`flex`, baseline, space-between), with the year kept on one line at
+  narrow widths. Experience, Projects, and Certifications add `40px` bottom
+  padding and margin so the next divider never crowds a section's footer or
+  heading. IntersectionObserver highlights the sidebar link in view.
 - **Projects carousel** — an interactive fanned card carousel: click/tap a side
   card, use the previous/next buttons or dot indicators, or arrow/Home/End keys.
   Each card keeps its status badge, one-line outcome, description, stack tags,
