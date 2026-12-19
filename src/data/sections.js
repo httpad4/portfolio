@@ -12,7 +12,6 @@ export const SECTIONS = [
   {
     id: "experience",
     label: "Experience",
-    subtitle: "Where I've worked",
   },
   {
     id: "skills",

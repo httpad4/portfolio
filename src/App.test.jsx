@@ -223,7 +223,7 @@ describe("Portfolio sidebar shell", () => {
     const descriptions = [
       ...document.querySelectorAll("main section[id] .section-subtitle"),
     ];
-    expect(descriptions).toHaveLength(6);
+    expect(descriptions).toHaveLength(5);
     for (const description of descriptions) {
       expect(
         description.closest(".page-section") ?? description.closest("section"),
