@@ -5,16 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "test": "vitest run",
+    "og": "node scripts/render_og.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-icons": "^5.7.0",
-    "react-router-dom": "^7.18.3"
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",
