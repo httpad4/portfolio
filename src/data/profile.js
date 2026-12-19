@@ -6,8 +6,7 @@
  * stays CERTIFIED either way.
  */
 export const PROFILE = {
-  nameLine1: "ARJAY S.",
-  nameLine2: "DE LOS ANGELES",
+  displayName: "ARJAY S. DE LOS ANGELES",
   fullName: "Arjay S. De Los Angeles",
   brandName: "Arjay Angeles",
   role: "Software Developer · Cloud & Network Engineer",

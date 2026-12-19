@@ -25,12 +25,13 @@ names, navigation, and numbers. No UI framework or heavy runtime dependency.
   credential and tech marks restore their brand colors (Oracle `#C74634`,
   Cisco blue, AWS orange, Microsoft four-color squares, Ubuntu, Git, and
   framework marks); dark mode keeps the monochrome `currentColor` look.
-- **Role-based hero** — portrait left, mono name sized with
-  `calc(var(--section-heading-size) + 3px)` for a tight `1.15` line-height,
-  two-paragraph intro, and lowercase text social links. Below it sit the
-  credential proof row and the tools marquee. The original `640×574` portrait
-  is served as AVIF/WebP, rendered as-is with only a bottom fade mask, and
-  eager/high priority as the main above-the-fold image.
+- **Role-based hero** — portrait left, single-line mono name sized with
+  `calc(var(--section-heading-size) + 3px)` for a tight `1.15` line-height
+  (shrinking slightly below `340px` so it never wraps or clips), two-paragraph
+  intro, and lowercase text social links. Below it sit the credential proof row
+  and the tools marquee. The original `640×574` portrait is served as
+  AVIF/WebP, rendered as-is with only a bottom fade mask, and eager/high
+  priority as the main above-the-fold image.
 - **Credential proof cells** — Oracle, Cisco, and Microsoft show issuer logos
   and credential names. Certified entries link to their verification URL when
   one exists in `src/data/certifications.js`; Microsoft stays unlinked until a

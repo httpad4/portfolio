@@ -213,8 +213,12 @@ describe("Portfolio sidebar shell", () => {
       /\.section-subtitle\s*\{[^}]*font-size:\s*var\(--desc-size\);/s,
     );
     expect(css).toMatch(
-      /\.hero-name\s*\{[^}]*font-size:\s*calc\(var\(--section-heading-size\) \+ 3px\);[^}]*line-height:\s*1\.15;/s,
+      /\.hero-name\s*\{[^}]*font-size:\s*calc\(var\(--section-heading-size\) \+ 3px\);[^}]*line-height:\s*1\.15;[^}]*white-space:\s*nowrap;/s,
     );
+    expect(css).toMatch(
+      /@media \(max-width: 339px\)\s*\{\s*\.hero-name\s*\{[^}]*font-size:\s*min\([^}]*calc\(\(100vw - 32px\) \/ 14\)/s,
+    );
+    expect(css).not.toMatch(/\.hero-name-break\s*\{/);
 
     const descriptions = [
       ...document.querySelectorAll("main section[id] .section-subtitle"),
@@ -519,8 +523,9 @@ describe("Content", () => {
 
     const hero = document.getElementById("hero");
     const heading = within(hero).getByRole("heading", { level: 1 });
-    expect(heading).toHaveTextContent("ARJAY S.");
-    expect(heading).toHaveTextContent("DE LOS ANGELES");
+    expect(heading.textContent).toBe("ARJAY S. DE LOS ANGELES");
+    expect(heading.querySelector("br")).toBeNull();
+    expect(heading.querySelector(".hero-name-break")).toBeNull();
 
     const paragraphs = [...hero.querySelectorAll(".hero-tagline")];
     expect(paragraphs).toHaveLength(2);

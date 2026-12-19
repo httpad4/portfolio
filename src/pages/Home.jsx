@@ -53,7 +53,7 @@ const PROOF_CREDENTIALS = HERO_CREDENTIALS.map((item) => {
 const BASE = import.meta.env.BASE_URL;
 
 export default function Home() {
-  const { nameLine1, nameLine2, fullName, intro } = PROFILE;
+  const { displayName, fullName, intro } = PROFILE;
 
   return (
     <section id="hero" className="page home-page" aria-label="Introduction">
@@ -77,11 +77,7 @@ export default function Home() {
         </div>
 
         <div className="hero-copy">
-          <h1 className="hero-name">
-            {nameLine1}{" "}
-            <br className="hero-name-break" />
-            {nameLine2}
-          </h1>
+          <h1 className="hero-name">{displayName}</h1>
 
           <div className="hero-intro">
             {intro.map((paragraph) => (
