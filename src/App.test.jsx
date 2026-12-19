@@ -6,6 +6,7 @@ import App from "./App";
 import { COMMANDS, HELP_OUTPUT } from "./data/commands";
 import { CONTACT_EMAIL, EMAIL_DISPLAY } from "./data/contact";
 import { CERTIFICATIONS } from "./data/certifications";
+import { ABOUT_PARAGRAPHS } from "./data/about";
 import { HERO_CREDENTIALS, PROFILE } from "./data/profile";
 import { PROJECTS } from "./data/projects";
 
@@ -31,10 +32,8 @@ const SITE_URL = "https://adaportfolio.vercel.app";
 const SEO_DESCRIPTION =
   "Portfolio of Arjay S. De Los Angeles, a Computer Engineering student building web applications, deploying Linux servers on AWS, and designing computer networks.";
 const HERO_ROLE = "Software Developer · Cloud & Network Engineer";
-const HERO_SENTENCE_1 =
-  "I build full-stack web applications, deploy Linux servers on AWS, and design networks in GNS3 and Cisco Packet Tracer.";
-const HERO_SENTENCE_2 =
-  "As a Computer Engineering student, I'm sharpening my cloud architecture and agentic AI engineering skills through hands-on projects.";
+const HERO_SENTENCE =
+  "Computer Engineering student focused on software, cloud (AWS), Linux, packet-level networking, and agentic engineering — building AI-assisted code that connects systems and infrastructure.";
 
 const read = (relPath) => readFileSync(resolve(process.cwd(), relPath), "utf8");
 const fileSize = (relPath) => statSync(resolve(process.cwd(), relPath)).size;
@@ -521,7 +520,7 @@ describe("SEO, tokens, and assets", () => {
 });
 
 describe("Content", () => {
-  it("renders the name, two intro paragraphs, and no removed hero chrome", () => {
+  it("renders the name, intro paragraph, and no removed hero chrome", () => {
     render(<App />);
 
     const hero = document.getElementById("hero");
@@ -531,10 +530,9 @@ describe("Content", () => {
     expect(heading.querySelector(".hero-name-break")).toBeNull();
 
     const paragraphs = [...hero.querySelectorAll(".hero-tagline")];
-    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs).toHaveLength(1);
     expect(paragraphs.map((paragraph) => paragraph.textContent)).toEqual([
-      HERO_SENTENCE_1,
-      HERO_SENTENCE_2,
+      HERO_SENTENCE,
     ]);
 
     expect(hero.querySelector(".hero-prompt")).toBeNull();
@@ -733,7 +731,13 @@ describe("Content", () => {
     expect(existsSync(resolve(process.cwd(), "public/profile.avif"))).toBe(true);
     expect(existsSync(resolve(process.cwd(), "public/profile.webp"))).toBe(true);
     expect(css).toMatch(
-      /\.hero-photo-img\s*\{[^}]*mask-image:\s*linear-gradient\(to bottom, #000 58%, transparent 100%\)/s,
+      /\.hero-photo-img\s*\{[^}]*mask-image:\s*linear-gradient\(\s*to bottom,\s*#000 80%,\s*rgba\(0, 0, 0, 0\.55\) 94%,\s*transparent 100%\s*\)/s,
+    );
+    expect(css).toMatch(
+      /@media \(max-width: 767px\)\s*\{[^}]*\.main\s*\{[^}]*padding-top:\s*var\(--space-4\);[^}]*\.hero\s*\{[^}]*gap:\s*var\(--space-5\);[^}]*\.hero-photo-pic\s*\{[^}]*max-width:\s*clamp\(270px, 84vw, 320px\);/s,
+    );
+    expect(css).toMatch(
+      /@media \(max-width: 359px\)\s*\{[^}]*\.hero-photo-pic\s*\{[^}]*max-width:\s*260px;/s,
     );
     expect(css).not.toMatch(/\.hero-photo-img\s*\{[^}]*filter:\s*grayscale/s);
   });
@@ -742,6 +746,11 @@ describe("Content", () => {
     render(<App />);
 
     const about = document.getElementById("about");
+    expect(
+      [...about.querySelectorAll(".about-paragraph")].map(
+        (paragraph) => paragraph.textContent,
+      ),
+    ).toEqual(ABOUT_PARAGRAPHS);
     const heading = within(about).getByRole("heading", {
       level: 3,
       name: "Interests",

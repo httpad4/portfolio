@@ -27,11 +27,13 @@ names, navigation, and numbers. No UI framework or heavy runtime dependency.
   framework marks); dark mode keeps the monochrome `currentColor` look.
 - **Role-based hero** — portrait left, single-line mono name sized with
   `calc(var(--section-heading-size) + 3px)` for a tight `1.15` line-height
-  (shrinking slightly below `340px` so it never wraps or clips), two-paragraph
-  intro, and lowercase text social links. Below it sit the credential proof row
-  and the tools marquee. The original `640×574` portrait is served as
-  AVIF/WebP, rendered as-is with only a bottom fade mask, and eager/high
-  priority as the main above-the-fold image.
+  (shrinking slightly below `340px` so it never wraps or clips), single-
+  paragraph intro, and lowercase text social links. Below it sit the credential
+  proof row and the tools marquee. The original `640×574` portrait is served as
+  AVIF/WebP, rendered as-is with a soft bottom fade mask, and eager/high
+  priority as the main above-the-fold image. Mobile pulls the hero up and
+  slightly reduces the portrait so the social links stay above the fold;
+  desktop sizing is unchanged.
 - **Credential proof cells** — Oracle, Cisco, and Microsoft show issuer logos
   and credential names. Certified entries link to their verification URL when
   one exists in `src/data/certifications.js`; Microsoft stays unlinked until a

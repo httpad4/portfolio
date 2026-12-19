@@ -734,8 +734,49 @@ kbd {
   width: 100%;
   height: auto;
   object-fit: cover;
-  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 80%,
+    rgba(0, 0, 0, 0.55) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 80%,
+    rgba(0, 0, 0, 0.55) 94%,
+    transparent 100%
+  );
+}
+
+/* Mobile-only hero composition: pull the hero up and shrink the portrait
+   slightly so the social links stay above the fold. Desktop (>=768px) is
+   intentionally untouched. */
+@media (max-width: 767px) {
+  .main {
+    padding-top: var(--space-4);
+  }
+
+  .hero {
+    gap: var(--space-5);
+  }
+
+  .hero-photo-pic {
+    max-width: clamp(270px, 84vw, 320px);
+  }
+}
+
+@media (max-width: 359px) {
+  .main {
+    padding-top: var(--space-2);
+  }
+
+  .hero {
+    gap: var(--space-4);
+  }
+
+  .hero-photo-pic {
+    max-width: 260px;
+  }
 }
 
 .hero-copy {

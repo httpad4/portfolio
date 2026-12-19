@@ -11,8 +11,7 @@ export const PROFILE = {
   brandName: "Arjay Angeles",
   role: "Software Developer · Cloud & Network Engineer",
   intro: [
-    "I build full-stack web applications, deploy Linux servers on AWS, and design networks in GNS3 and Cisco Packet Tracer.",
-    "As a Computer Engineering student, I'm sharpening my cloud architecture and agentic AI engineering skills through hands-on projects.",
+    "Computer Engineering student focused on software, cloud (AWS), Linux, packet-level networking, and agentic engineering — building AI-assisted code that connects systems and infrastructure.",
   ],
 };
 
