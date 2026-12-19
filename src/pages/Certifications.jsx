@@ -1,5 +1,8 @@
-import { FaMicrosoft } from "react-icons/fa";
 import { SiCisco, SiFreecodecamp } from "react-icons/si";
+import MicrosoftLogo from "../components/MicrosoftLogo";
+import SectionHeading from "../components/SectionHeading";
+import { CERTIFICATIONS } from "../data/certifications";
+import { getSection } from "../data/sections";
 
 /** Local inline SVG for Oracle (no icon exists in react-icons). */
 function OracleLogo(props) {
@@ -37,35 +40,21 @@ function OracleLogo(props) {
   );
 }
 
-const certifications = [
-  {
-    title: "Oracle Cloud Infrastructure Certified Foundations Associate",
-    issuer: "Oracle",
-    Logo: OracleLogo,
-    url: "https://bit.ly/4gbvjVl",
-  },
-  {
-    title: "Python Essentials",
-    issuer: "Cisco Networking Academy",
-    Logo: SiCisco,
-    url: "https://www.credly.com/earner/earned/badge/18f4620f-a113-473a-8c26-44a51f03c9f3",
-  },
-  {
-    title: "Microsoft Certified: Azure Fundamentals",
-    issuer: "Microsoft (via TESDA)",
-    Logo: FaMicrosoft,
-    // TODO: Add credential URL
-    url: "",
-  },
-  {
-    title: "Back-End Development and APIs",
-    issuer: "freeCodeCamp",
-    Logo: SiFreecodecamp,
-    // TODO: Add credential URL
-    url: "",
-  },
-];
+/** Data files store a logo key; visual components stay in the page layer. */
+const LOGOS = {
+  oracle: OracleLogo,
+  cisco: SiCisco,
+  microsoft: MicrosoftLogo,
+  freecodecamp: SiFreecodecamp,
+};
 
+const section = getSection("certifications");
+
+/**
+ * Certifications — standard static card grid.
+ * Every credential shows CERTIFIED; a credential without a public URL renders
+ * without a link and without any placeholder notice.
+ */
 export default function Certifications() {
   return (
     <section
@@ -73,41 +62,43 @@ export default function Certifications() {
       className="page page-section"
       aria-labelledby="certifications-heading"
     >
-      <h2 id="certifications-heading" className="page-heading">
-        Certifications
-      </h2>
-      <p className="page-subtitle">cat ~/certifications</p>
+      <SectionHeading section={section} />
 
       <div className="cert-grid">
-        {certifications.map((cert) => {
-          const Logo = cert.Logo;
+        {CERTIFICATIONS.map((cert) => {
+          const Logo = LOGOS[cert.logo];
+          const hasUrl = Boolean(cert.url);
+
           return (
-            <article className="cert-card" key={cert.title}>
-              <span
-                className="cert-logo"
-                role="img"
-                aria-label={`${cert.issuer} logo`}
-              >
-                <Logo aria-hidden="true" focusable="false" />
-              </span>
+            <article className="cert-card" key={cert.id}>
+              <div className="cert-head">
+                <span
+                  className="cert-logo"
+                  data-brand={cert.logo}
+                  role="img"
+                  aria-label={`${cert.issuer} logo`}
+                >
+                  <Logo aria-hidden="true" focusable="false" />
+                </span>
+                <span className="cert-badge cert-badge--earned">
+                  CERTIFIED
+                </span>
+              </div>
               <h3 className="cert-title">{cert.title}</h3>
               <p className="cert-issuer">{cert.issuer}</p>
-              {cert.url ? (
-                <a
-                  className="cert-link"
-                  href={cert.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View credential <span aria-hidden="true">↗</span>
-                </a>
+              {hasUrl ? (
+                <div className="cert-footer">
+                  <a
+                    className="cert-link"
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View credential <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
               ) : (
-                <span
-                  className="cert-link cert-link--pending"
-                  aria-disabled="true"
-                >
-                  View credential
-                </span>
+                <div className="cert-footer" aria-hidden="true" />
               )}
             </article>
           );
