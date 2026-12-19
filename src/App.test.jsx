@@ -224,6 +224,9 @@ describe("Portfolio sidebar shell", () => {
       ...document.querySelectorAll("main section[id] .section-subtitle"),
     ];
     expect(descriptions).toHaveLength(5);
+    expect(
+      document.querySelector("#experience .section-subtitle"),
+    ).not.toBeInTheDocument();
     for (const description of descriptions) {
       expect(
         description.closest(".page-section") ?? description.closest("section"),
@@ -813,6 +816,8 @@ describe("Content", () => {
     expect(
       within(section).getByRole("heading", { level: 2, name: "Experience" }),
     ).toBeInTheDocument();
+    expect(section.querySelector(".section-subtitle")).toBeNull();
+    expect(section.textContent).not.toMatch(/where i['’]ve worked/i);
 
     const items = [...section.querySelectorAll(".timeline-item")];
     expect(items).toHaveLength(2);
