@@ -1521,6 +1521,9 @@ kbd {
 
 .icon-marquee {
   overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
@@ -1537,6 +1540,10 @@ kbd {
   );
 }
 
+.icon-marquee:active {
+  cursor: grabbing;
+}
+
 .icon-marquee-track {
   display: flex;
   gap: var(--space-3);
@@ -1549,27 +1556,29 @@ kbd {
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--bg-subtle);
+  padding: 8px 4px;
+  border: 0;
+  background: none;
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
-  cursor: pointer;
-  transition:
-    color var(--dur-fast) var(--ease),
-    border-color var(--dur-fast) var(--ease);
+  cursor: inherit;
+  transition: color var(--dur-fast) var(--ease);
 }
 
 .marquee-item:hover,
 .marquee-item.is-pressed {
-  border-color: var(--border-strong);
   color: var(--text-primary);
+}
+
+.marquee-item:hover .marquee-icon,
+.marquee-item.is-pressed .marquee-icon {
+  transform: scale(1.12);
 }
 
 .marquee-icon {
   display: inline-flex;
+  transition: transform var(--dur-fast) var(--ease);
 }
 
 .marquee-icon svg {
@@ -1806,8 +1815,8 @@ kbd {
   color: #1d8fe1;
 }
 
-[data-theme="light"] .marquee-icon[data-brand="cisco"] {
-  color: #1ba0d7;
+[data-theme="light"] .marquee-icon[data-brand="tmux"] {
+  color: #1bb91f;
 }
 
 [data-theme="light"] .marquee-icon[data-brand="git"] {

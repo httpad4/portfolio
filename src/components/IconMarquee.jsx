@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { FaAws } from "react-icons/fa";
 import {
-  SiCisco,
   SiCss,
   SiGit,
   SiHtml5,
   SiJavascript,
   SiNodedotjs,
   SiSqlite,
+  SiTmux,
   SiUbuntu,
   SiVirtualbox,
 } from "react-icons/si";
@@ -84,10 +84,10 @@ const tools = [
     icon: <Gns3Icon />,
   },
   {
-    label: "Cisco Packet Tracer",
-    brand: "cisco",
-    desc: "Practice building, configuring, and testing networks with Cisco gear.",
-    icon: <SiCisco {...iconProps} />,
+    label: "Tmux",
+    brand: "tmux",
+    desc: "Terminal multiplexer for running and organizing multiple sessions in one window.",
+    icon: <SiTmux {...iconProps} />,
   },
   {
     label: "Git",
