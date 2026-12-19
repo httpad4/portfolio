@@ -1,39 +1,14 @@
-/**
- * Skills — grouped skill list.
- *
- * EDIT the `categories` array below to change your skills.
- */
-const categories = [
-  {
-    title: "Software Development",
-    skills: [
-      "JavaScript",
-      "Python",
-      "HTML",
-      "CSS",
-      "MySQL",
-      "MongoDB",
-      "ClaudeCode",
-      "OpenCode Go",
-    ],
-  },
-  {
-    title: "Cloud & Infrastructure",
-    skills: ["AWS (EC2, S3)", "Active Directory", "Linux", "Git"],
-  },
-  {
-    title: "Tools & Platforms",
-    skills: [
-      "VS Code",
-      "VirtualBox",
-      "GitHub",
-      "Cisco Packet Tracer",
-      "GNS3",
-      "Tmux",
-    ],
-  },
-];
+import SectionHeading from "../components/SectionHeading";
+import { SKILL_CATEGORIES } from "../data/skills";
+import { getSection } from "../data/sections";
 
+const section = getSection("skills");
+
+/**
+ * Skills — grouped skill lists. Edit content in src/data/skills.js.
+ * Each group is a real h3 + list so screen readers get the same hierarchy
+ * that sighted visitors get from the visual grouping.
+ */
 export default function Skills() {
   return (
     <section
@@ -41,21 +16,18 @@ export default function Skills() {
       className="page page-section"
       aria-labelledby="skills-heading"
     >
-      <h2 id="skills-heading" className="page-heading">
-        Skills
-      </h2>
-      <p className="page-subtitle">ls ~/skills</p>
+      <SectionHeading section={section} />
 
-      {categories.map((cat) => (
-        <div className="section-block" key={cat.title}>
-          <p className="section-title">{cat.title}</p>
-          <div className="tag-row">
-            {cat.skills.map((s) => (
-              <span className="tag" key={s}>
-                {s}
-              </span>
+      {SKILL_CATEGORIES.map((category) => (
+        <div className="section-block" key={category.title}>
+          <h3 className="section-title">{category.title}</h3>
+          <ul className="tag-row">
+            {category.skills.map((skill) => (
+              <li className="tag" key={skill}>
+                {skill}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       ))}
     </section>

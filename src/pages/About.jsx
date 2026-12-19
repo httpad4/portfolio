@@ -1,14 +1,13 @@
-/**
- * About — short bio page.
- *
- * EDIT the `bio` strings (or the whole `paragraphs` array) to change your bio.
- */
-const paragraphs = [
-  "I am a Computer Engineering student with a strong interest in the space between software and infrastructure — programming, cloud computing, networking, and generative AI.",
-  "I enjoy building things in C and Python, working inside Linux environments, and designing networks down to the packet level with tools like GNS3 and Cisco Packet Tracer.",
-  "Right now I'm focused on growing my skills in cloud architecture on AWS and writing clean, maintainable code that solves real problems.",
-];
+import SectionHeading from "../components/SectionHeading";
+import { ABOUT_PARAGRAPHS, INTERESTS } from "../data/about";
+import { getSection } from "../data/sections";
 
+const section = getSection("about");
+
+/**
+ * About — short bio and interests. Edit content in src/data/about.js.
+ * The interest chips are a list so the grouping is announced, not just seen.
+ */
 export default function About() {
   return (
     <section
@@ -16,36 +15,25 @@ export default function About() {
       className="page page-section"
       aria-labelledby="about-heading"
     >
-      <h2 id="about-heading" className="page-heading">
-        About
-      </h2>
-      <p className="page-subtitle">who is arjay?</p>
+      <SectionHeading section={section} />
 
       <div className="section-block">
-        {paragraphs.map((p, i) => (
-          <p className="about-paragraph" key={i}>
-            {p}
+        {ABOUT_PARAGRAPHS.map((paragraph) => (
+          <p className="about-paragraph" key={paragraph}>
+            {paragraph}
           </p>
         ))}
       </div>
 
       <div className="section-block">
-        <p className="section-title">Interests</p>
-        <div className="tag-row">
-          {/* EDIT this list to change your interests */}
-          {[
-            "Software Development",
-            "Cloud Computing",
-            "Computer Networks",
-            "Linux",
-            "Agentic Engineering",
-          ].map((t) => (
-              <span className="tag" key={t}>
-                {t}
-              </span>
-            )
-          )}
-        </div>
+        <h3 className="section-title">Interests</h3>
+        <ul className="tag-row">
+          {INTERESTS.map((interest) => (
+            <li className="tag" key={interest}>
+              {interest}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

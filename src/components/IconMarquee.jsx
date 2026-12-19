@@ -47,63 +47,83 @@ function Gns3Icon() {
  * - The tool under your finger/mouse enlarges while you hold & drag.
  * - Clicking or dragging a tool shows a short description below.
  *
+ * Performance: the track transform and the "pressed" highlight are written
+ * straight to the DOM from refs. No React state is updated per frame, so the
+ * marquee never re-renders while it drifts or is dragged. Only the description
+ * panel uses React state, and it changes on selection, not on movement.
+ *
  * EDIT the `tools` array below to add/remove tools.
  */
+// Every icon is decorative: each button already has a visible text label, so
+// the SVG is hidden from assistive tech (and axe's svg-img-alt rule).
+const iconProps = { "aria-hidden": "true", focusable: "false" };
+
 const tools = [
   {
     label: "VirtualBox",
+    brand: "virtualbox",
     desc: "Runs multiple operating systems on one machine as lightweight virtual machines.",
-    icon: <SiVirtualbox />,
+    icon: <SiVirtualbox {...iconProps} />,
   },
   {
     label: "AWS",
+    brand: "aws",
     desc: "Cloud infrastructure — servers, storage, and services deployed at scale.",
-    icon: <FaAws />,
+    icon: <FaAws {...iconProps} />,
   },
   {
     label: "Ubuntu",
+    brand: "ubuntu",
     desc: "Linux distribution used for everyday general-purpose development.",
-    icon: <SiUbuntu />,
+    icon: <SiUbuntu {...iconProps} />,
   },
   {
     label: "GNS3",
+    brand: "gns3",
     desc: "Network emulator for designing virtual routers and network topologies.",
     icon: <Gns3Icon />,
   },
   {
     label: "Cisco Packet Tracer",
+    brand: "cisco",
     desc: "Practice building, configuring, and testing networks with Cisco gear.",
-    icon: <SiCisco />,
+    icon: <SiCisco {...iconProps} />,
   },
   {
     label: "Git",
+    brand: "git",
     desc: "Version control for tracking code changes and collaborating on projects.",
-    icon: <SiGit />,
+    icon: <SiGit {...iconProps} />,
   },
   {
     label: "HTML",
+    brand: "html5",
     desc: "Markup language that defines the structure and content of web pages.",
-    icon: <SiHtml5 />,
+    icon: <SiHtml5 {...iconProps} />,
   },
   {
     label: "CSS",
+    brand: "css",
     desc: "Stylesheet language that controls the layout and appearance of web pages.",
-    icon: <SiCss />,
+    icon: <SiCss {...iconProps} />,
   },
   {
     label: "JavaScript",
+    brand: "javascript",
     desc: "Programming language that adds interactivity and logic to web pages.",
-    icon: <SiJavascript />,
+    icon: <SiJavascript {...iconProps} />,
   },
   {
     label: "Node.js",
+    brand: "nodejs",
     desc: "JavaScript runtime used to build server-side tools and applications.",
-    icon: <SiNodedotjs />,
+    icon: <SiNodedotjs {...iconProps} />,
   },
   {
     label: "SQLite",
+    brand: "sqlite",
     desc: "Lightweight embedded database for storing data without a separate server.",
-    icon: <SiSqlite />,
+    icon: <SiSqlite {...iconProps} />,
   },
 ];
 
@@ -114,13 +134,12 @@ export default function IconMarquee() {
   const [active, setActive] = useState(null); // currently selected tool
   const [shown, setShown] = useState(null); // what the panel renders (kept during fade-out)
   const [fading, setFading] = useState(false); // fade-out in progress
-  const [pressed, setPressed] = useState(null); // index currently held (enlarges)
-  const [view, setView] = useState(0); // rendered track offset
 
   const trackRef = useRef(null);
   const gestureRef = useRef(null); // active pointer gesture, if any
   const posRef = useRef(0); // live track offset in px
   const halfRef = useRef(0); // width of one copy (tools are duplicated)
+  const pressedRef = useRef(null); // index currently held (enlarges)
   const pausedRef = useRef(false); // pause autoplay while hovered / just interacted
   const pointerGestureRef = useRef(false); // did the last input start from a pointer?
   const resumeTimerRef = useRef(null);
@@ -129,6 +148,22 @@ export default function IconMarquee() {
 
   // Duplicate the list so the strip can loop forever.
   const items = [...tools, ...tools];
+
+  /** Write the current offset straight to the compositor — no re-render. */
+  const applyTransform = () => {
+    if (trackRef.current) {
+      trackRef.current.style.transform = `translate3d(${posRef.current}px, 0, 0)`;
+    }
+  };
+
+  /** Toggle the enlarge class on both copies of a tool, again via the DOM. */
+  const setPressedVisual = (index) => {
+    if (pressedRef.current === index) return;
+    trackRef.current?.querySelectorAll(".marquee-item").forEach((node) => {
+      node.classList.toggle("is-pressed", Number(node.dataset.index) === index);
+    });
+    pressedRef.current = index;
+  };
 
   /** Hide the description with a short fade-out. */
   const hideTool = () => {
@@ -161,6 +196,7 @@ export default function IconMarquee() {
       if (trackRef.current) {
         halfRef.current = trackRef.current.scrollWidth / 2;
       }
+      applyTransform();
     };
     measure();
     window.addEventListener("resize", measure);
@@ -174,10 +210,13 @@ export default function IconMarquee() {
   }, []);
 
   // Auto-hide the tool description 5s after it is selected.
-  useEffect(() => () => {
-    clearTimeout(selectTimerRef.current);
-    clearTimeout(fadeTimerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      clearTimeout(selectTimerRef.current);
+      clearTimeout(fadeTimerRef.current);
+    },
+    [],
+  );
 
   // Autoplay — slow right-to-left drift that loops forever.
   // Skipped entirely when the user prefers reduced motion.
@@ -196,7 +235,7 @@ export default function IconMarquee() {
         const half = halfRef.current;
         while (posRef.current < -half) posRef.current += half;
         while (posRef.current > 0) posRef.current -= half;
-        setView(posRef.current);
+        applyTransform();
       }
 
       raf = requestAnimationFrame(step);
@@ -234,7 +273,7 @@ export default function IconMarquee() {
 
     // Show the description immediately (tap OR drag — both cover this).
     selectTool(tools[index]);
-    setPressed(index);
+    setPressedVisual(index);
     e.currentTarget.setPointerCapture(e.pointerId);
   };
 
@@ -253,7 +292,7 @@ export default function IconMarquee() {
         while (posRef.current < -half) posRef.current += half;
         while (posRef.current > 0) posRef.current -= half;
       }
-      setView(posRef.current);
+      applyTransform();
     }
 
     // Enlarge + describe whatever is under the pointer right now.
@@ -262,7 +301,7 @@ export default function IconMarquee() {
       ?.closest(".marquee-item");
     if (hovered) {
       const index = Number(hovered.dataset.index);
-      setPressed(index);
+      setPressedVisual(index);
       if (active?.label !== tools[index].label) selectTool(tools[index]);
     }
   };
@@ -275,7 +314,7 @@ export default function IconMarquee() {
     if (!g.moved && g.wasActive) hideTool();
 
     gestureRef.current = null;
-    setPressed(null);
+    setPressedVisual(null);
     pauseBriefly();
     if (e && e.currentTarget.hasPointerCapture?.(e.pointerId)) {
       try {
@@ -310,26 +349,25 @@ export default function IconMarquee() {
           if (!gestureRef.current) pausedRef.current = false;
         }}
       >
-        <div
-          className="icon-marquee-track"
-          ref={trackRef}
-          style={{ transform: `translate3d(${view}px, 0, 0)` }}
-        >
+        <div className="icon-marquee-track" ref={trackRef}>
           {items.map((tool, i) => {
             const duplicate = i >= tools.length;
             return (
               <button
                 type="button"
-                className={`marquee-item${
-                  pressed === i % tools.length ? " is-pressed" : ""
-                }`}
+                className="marquee-item"
                 key={`${tool.label}-${i}`}
                 data-index={i % tools.length}
                 aria-hidden={duplicate}
                 tabIndex={duplicate ? -1 : 0}
                 onClick={() => handleClick(tool)}
               >
-                <span className="marquee-icon">{tool.icon}</span>
+                <span
+                  className="marquee-icon"
+                  data-brand={tool.brand}
+                >
+                  {tool.icon}
+                </span>
                 <span className="marquee-label">{tool.label}</span>
               </button>
             );
@@ -344,7 +382,9 @@ export default function IconMarquee() {
         >
           {shown && (
             <>
-              <span className="marquee-info-prefix">&gt;</span>
+              <span className="marquee-info-dot" aria-hidden="true">
+                ·
+              </span>
               <span className="marquee-info-name">{shown.label}</span>
               <span className="marquee-info-desc">{shown.desc}</span>
             </>

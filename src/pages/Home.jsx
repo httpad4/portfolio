@@ -1,139 +1,163 @@
-import { useState } from "react";
-import { FaGithub, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { SiCisco } from "react-icons/si";
 import IconMarquee from "../components/IconMarquee";
-import { GITHUB_URL, LINKEDIN_URL, X_URL } from "../data/socials";
+import MicrosoftLogo from "../components/MicrosoftLogo";
+import { CERTIFICATIONS } from "../data/certifications";
+import { HERO_CREDENTIALS, PROFILE } from "../data/profile";
+import { SOCIALS } from "../data/socials";
 
 /**
- * Home — hero + social links + tool icons marquee.
- *
- * EDIT the constants below to change your name/title/tagline
- * and the experience shown when "> whoami" is clicked.
+ * Home — photo-left hero, verified social links, credential proof cells, and
+ * the tools marquee. All copy lives in src/data/profile.js and
+ * src/data/socials.js.
  */
-const NAME_LINE_1 = "ARJAY S."; // first line of the name (desktop: both lines join)
-const NAME_LINE_2 = "DE LOS ANGELES"; // second line on mobile
-const TITLE = "Bachelor of Science in Computer Engineering";
-const TAGLINE =
-  "Aspiring Computer Engineer focused on Software Development, Cloud Computing, Computer Networks, and Agentic AI Engineering.";
+const SOCIAL_LINKS = SOCIALS.filter(({ href }) => Boolean(href));
 
-const SOCIALS = [
-  { label: "GitHub", href: GITHUB_URL, Icon: FaGithub },
-  { label: "LinkedIn", href: LINKEDIN_URL, Icon: FaLinkedinIn },
-  { label: "X", href: X_URL, Icon: FaXTwitter },
-];
+/* Oracle has no icon in react-icons; this rounded-rectangle mark matches the
+   elongated "O" of the wordmark in monochrome at 24px. */
+function OracleLogo() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect
+        x="2"
+        y="6"
+        width="20"
+        height="12"
+        rx="6"
+        stroke="currentColor"
+        strokeWidth="1.7"
+      />
+    </svg>
+  );
+}
 
-/* Shown when "> whoami" is clicked — edit this to change your
-   internship / work experience. */
-const EXPERIENCE = [
-  {
-    role: "IT Technical Support Engineer Intern",
-    points: [
-      "Resolved 80+ helpdesk tickets with fast turnaround (avg. under 2 hrs response time)",
-      "Deployed 15+ workstations with zero setup errors",
-      "Processed 20+ Active Directory access requests with 100% accuracy",
-    ],
-  },
-  {
-    role: "Freelance Academic Consultant",
-    points: [
-      "Completed 50+ research papers and technical documents, 90% delivered on time",
-      "Handled research, data analysis, and technical writing across multiple clients",
-      "Maintained fully original, plagiarism-free output on every project",
-    ],
-  },
-];
+const CREDENTIAL_LOGOS = {
+  Oracle: OracleLogo,
+  Cisco: SiCisco,
+  Microsoft: MicrosoftLogo,
+};
+
+const CERTS_BY_ID = Object.fromEntries(
+  CERTIFICATIONS.map((cert) => [cert.id, cert]),
+);
+
+/* A credential links out only when a real credential URL exists in the data. */
+const PROOF_CREDENTIALS = HERO_CREDENTIALS.map((item) => {
+  const url = CERTS_BY_ID[item.id]?.url ?? "";
+  return {
+    ...item,
+    url,
+    linked: Boolean(url),
+  };
+});
+
+const BASE = import.meta.env.BASE_URL;
 
 export default function Home() {
-  // Click "> whoami" to toggle between your details and your experience
-  const [showExperience, setShowExperience] = useState(false);
+  const { nameLine1, nameLine2, fullName, intro } = PROFILE;
 
   return (
     <section id="hero" className="page home-page" aria-label="Introduction">
-      {/* Hero */}
       <div className="hero">
-        <div className="hero-main">
-          <button
-            type="button"
-            className={`hero-prompt hero-toggle${showExperience ? " open" : ""}`}
-            onClick={() => setShowExperience((v) => !v)}
-            aria-expanded={showExperience}
-            aria-controls="hero-content"
-          >
-            <span className="hero-toggle-caret">&gt;</span>
-            whoami
-          </button>
-
-          {showExperience ? (
-            <div id="hero-content" className="hero-content">
-              {EXPERIENCE.map((job) => (
-                <div className="experience-item" key={job.role}>
-                  <h3 className="experience-role">{job.role}</h3>
-                  <ul className="experience-list">
-                    {job.points.map((p, i) => (
-                      <li className="experience-point" key={i}>
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div id="hero-content" className="hero-content">
-              <h1 className="hero-name">
-                {NAME_LINE_1}
-                <br className="hero-name-break" />
-                {NAME_LINE_2}
-              </h1>
-              <h2 className="hero-title">{TITLE}</h2>
-              <p className="hero-tagline">{TAGLINE}</p>
-              <div className="hero-actions">
-                <a className="hero-cta" href="#contact">
-                  get in touch_
-                </a>
-                <div className="hero-socials" role="group" aria-label="Social links">
-                  {SOCIALS.map(({ label, href, Icon }) =>
-                    href ? (
-                      <a
-                        key={label}
-                        className="hero-social"
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={label}
-                      >
-                        <Icon aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <button
-                        key={label}
-                        type="button"
-                        className="hero-social is-disabled"
-                        disabled
-                        aria-disabled="true"
-                        aria-label={`${label} (link coming soon)`}
-                        title={`${label} profile link coming soon`}
-                      >
-                        <Icon aria-hidden="true" />
-                      </button>
-                    ),
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
+        {/* Original portrait, rendered as-is with only the bottom fade mask.
+            It is the LCP image, so it is eager and high priority (not lazy). */}
+        <div className="hero-photo">
+          <picture className="hero-photo-pic">
+            <source type="image/avif" srcSet={`${BASE}profile.avif`} />
+            <source type="image/webp" srcSet={`${BASE}profile.webp`} />
+            <img
+              className="hero-photo-img"
+              src={`${BASE}profile.webp`}
+              alt={fullName}
+              width="640"
+              height="574"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
 
-        {/* Portrait */}
-        <div className="hero-photo">
-          <img
-            className="hero-photo-img"
-            src={`${import.meta.env.BASE_URL}profile.jpg`}
-            alt="Arjay S. De Los Angeles"
-          />
+        <div className="hero-copy">
+          <h1 className="hero-name">
+            {nameLine1}{" "}
+            <br className="hero-name-break" />
+            {nameLine2}
+          </h1>
+
+          <div className="hero-intro">
+            {intro.map((paragraph) => (
+              <p className="hero-tagline" key={paragraph}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          <div className="hero-socials" role="group" aria-label="Social links">
+            {SOCIAL_LINKS.map(({ label, href }) => (
+              <a
+                key={label}
+                className="hero-social"
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Tool icons marquee pinned to the bottom of the hero */}
+      <div className="hero-proof" aria-label="Credentials">
+        <ul className="proof-credentials" aria-label="Credentials">
+          {PROOF_CREDENTIALS.map(
+            ({ id, issuer, detail, url, linked }) => {
+              const Logo = CREDENTIAL_LOGOS[issuer];
+              const content = (
+                <>
+                  <span
+                    className="proof-logo"
+                    data-brand={issuer.toLowerCase()}
+                  >
+                    {Logo ? <Logo aria-hidden="true" focusable="false" /> : null}
+                  </span>
+                  <span className="proof-text">
+                    <span className="proof-issuer">{issuer}</span>
+                    <span className="proof-detail">{detail}</span>
+                  </span>
+                </>
+              );
+
+              return (
+                <li
+                  key={id}
+                  className={`proof-credential${
+                    linked
+                      ? " proof-credential--linked"
+                      : " proof-credential--unlinked"
+                  }`}
+                >
+                  {linked ? (
+                    <a
+                      className="proof-credential-link"
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${issuer} credential: ${detail}`}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <span className="proof-credential-inner">{content}</span>
+                  )}
+                </li>
+              );
+            },
+          )}
+        </ul>
+      </div>
+
+      {/* Tool icons marquee below the credential row */}
       <IconMarquee />
     </section>
   );
